@@ -32,6 +32,11 @@
     <!-- DOMPurify for security (Anti-XSS) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.8/purify.min.js"></script>
     
+    <!-- KaTeX for Math & Special Character Rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+    
     <!-- Load Mermaid via ES module -->
     <script type="module">
         import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
@@ -455,6 +460,19 @@
             });
             
             renderContent.innerHTML = cleanHtml;
+
+            // Render LaTeX and Mathematical Symbols using KaTeX Auto-Render
+            if (window.renderMathInElement) {
+                window.renderMathInElement(renderContent, {
+                    delimiters: [
+                        {left: '$$', right: '$$', display: true},
+                        {left: '$', right: '$', display: false},
+                        {left: '\\(', right: '\\)', display: false},
+                        {left: '\\[', right: '\\]', display: true}
+                    ],
+                    throwOnError: false
+                });
+            }
 
             document.querySelectorAll('#render-content pre code').forEach((block) => {
                 hljs.highlightElement(block);
